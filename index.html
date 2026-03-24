@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abrar Musharaf Mir | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg-main: #0b0f0c;
+    --accent: #8fbf73;
+    --text-main: #e6f0e9;
+    --text-muted: #9ca3a0;
+    --highlight: #e6c07b;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:var(--bg-main);
+    color:var(--text-main);
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:var(--text-muted);
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+}
+
+/* HERO */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:40px 8%;
+    flex-wrap:wrap;
+}
+
+.hero-text{max-width:600px;}
+.hero h1{font-size:56px;}
+.hero span{color:var(--accent);}
+
+.typing{color:var(--text-muted);margin-top:10px;}
+
+/* PHOTO */
+.photo-wrapper{position:relative;overflow:hidden;}
+.photo-wrapper::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:80px;
+    background:var(--bg-main);
+}
+
+.profile-img{
+    width:400px;height:400px;
+    object-fit:cover;border-radius:20px;
+    -webkit-mask-image: radial-gradient(circle, black 75%, transparent 100%);
+}
+
+/* SECTION */
+.section{padding:80px 8%;}
+.section h2{
+    border-left:4px solid var(--accent);
+    padding-left:10px;
+}
+
+/* CARD */
+.card{
+    background:rgba(20,30,24,0.7);
+    border:1px solid rgba(143,191,115,0.15);
+    padding:25px;
+    border-radius:15px;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 40px rgba(143,191,115,0.2);
+}
+
+/* DSA */
+.dsa{
+    text-align:center;
+    font-size:36px;
+    color:var(--highlight);
+    font-weight:600;
+}
+
+/* SKILLS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.skill-card{
+    background:#162019;
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 40px rgba(143,191,115,0.2);
+}
+
+.skill-card h3{color:var(--accent);}
+
+#skillDetail{
+    margin-top:20px;
+    color:var(--text-muted);
+    line-height:1.6;
+}
+
+/* PROJECT */
+.project-card{
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+.project-card::after{
+    content:"→ View Project";
+    position:absolute;
+    bottom:15px;
+    right:20px;
+    font-size:12px;
+    color:var(--accent);
+    opacity:0;
+    transition:0.3s;
+}
+
+.project-card:hover::after{
+    opacity:1;
+}
+
+/* CONTACT */
+.contact-link{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+.contact-link:hover{
+    text-decoration:underline;
+}
+
+/* ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .hero{flex-direction:column;text-align:center;}
+    .hero h1{font-size:36px;}
+    .profile-img{width:260px;height:260px;}
+}
+.qualification-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+.qualification-right{
+    text-align:right;
+    color:var(--text-muted);
+    font-size:14px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Abrar Musharaf Mir</h2>
+
+    <div class="nav-links">
+        <a href="https://github.com/abrarmusharaf" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/abraar-musharaf-mir" target="_blank">LinkedIn</a>
+        <a href="Abrar_Mir_CV.pdf" target="_blank">Resume</a>
+        <a href="mailto:abrarmir323@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1><span>Abrar Musharaf Mir</span><br>Computer Science Engineer</h1>
+        <div class="typing" id="typing"></div>
+    </div>
+
+    <div class="photo-wrapper">
+        <img src="profile.png" class="profile-img">
+    </div>
+</div>
+
+<div class="section fade">
+    <h2>About</h2>
+    <div class="card">
+I am a Computer Science Engineering student from Srinagar, Jammu and Kashmir, with a strong focus on Data Structures, Algorithms, and Cybersecurity. My approach is rooted in understanding systems at a fundamental level  how they are designed, how they behave, and how vulnerabilities can be identified and mitigated.
+
+Through solving over 300 DSA problems, I have developed a disciplined problem-solving mindset, allowing me to break down complex challenges into structured, efficient solutions. This has strengthened my analytical thinking and ability to optimize performance across different scenarios.
+
+Alongside algorithmic problem-solving, I actively explore cybersecurity domains such as networking, system security, and real-world attack simulations. My goal is to build a deep, practical understanding of secure system design and offensive security concepts.
+</div>
+</div>
+
+<div class="section fade">
+    <div class="dsa">
+        300+ Data Structures & Algorithms Problems Solved 
+    </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section fade">
+    <h2>Skills</h2>
+
+    <div class="card">
+
+        <div class="skills-grid">
+
+            <div class="skill-card" onclick="showSkill('cpp')">
+                <h3>C++</h3>
+            </div>
+
+            <div class="skill-card" onclick="showSkill('python')">
+                <h3>Python</h3>
+            </div>
+
+            <div class="skill-card" onclick="showSkill('java')">
+                <h3>Java</h3>
+            </div>
+
+            <div class="skill-card" onclick="showSkill('kali')">
+                <h3>Kali Linux</h3>
+            </div>
+
+            <div class="skill-card" onclick="showSkill('network')">
+                <h3>Networking</h3>
+            </div>
+
+            <div class="skill-card" onclick="showSkill('dsa')">
+                <h3>DSA</h3>
+            </div>
+
+        </div>
+
+        <div id="skillDetail">Click a skill to explore detailed expertise.</div>
+
+    </div>
+</div>
+
+<!-- QUALIFICATION -->
+<div class="section fade">
+    <h2>Qualification</h2>
+    <div class="card">
+
+        <div class="qualification-row">
+            <div>
+                <h3>B.Tech – Computer Science Engineering</h3>
+                <p>Lovely Professional University</p>
+            </div>
+
+            <div class="qualification-right">
+                <p>Aug 2023 – Current</p>
+                <p>CGPA: 7.5</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section fade">
+    <h2>Projects</h2>
+
+    <div class="card project-card" onclick="openProject('https://github.com/abrarmusharaf/Emergency-Call-Dispatcher')">
+        <h3>Emergency Call Dispatcher</h3>
+        <p>
+        Designed and developed a real-time emergency response simulation system using C++. The system processes user inputs, detects intent, and classifies incidents into categories such as medical, fire, or police using structured rule-based logic.
+        </p>
+        <p>
+        Implemented a stateful dialogue management system to maintain context across interactions, enabling more realistic and accurate decision-making. Leveraged data structures such as queues, maps, and decision trees to optimize prioritization and response handling.
+        </p>
+    </div>
+
+    <div class="card project-card" onclick="openProject('https://github.com/abrarmusharaf/AI-Memory-Bot')">
+        <h3>AI Memory Bot</h3>
+        <p>
+        Built a cognitive training platform featuring multiple memory-based games with adaptive difficulty that evolves based on user performance and accuracy.
+        </p>
+        <p>
+        Architected the backend using Node.js, Express, and MongoDB to manage user sessions, track progress, and generate performance insights. Integrated WebSockets to enable real-time interaction and seamless multi-user gameplay.
+        </p>
+    </div>
+
+</div>
+
+<div class="section fade">
+    <h2>Achievements</h2>
+    <div class="card">
+        🏆 1st Position - Gear Up Competition (250+ teams)<br><br>
+        💻 Solved 300+ DSA problems across multiple domains<br><br>
+        🎯 Coordinated major college events including Smart India Hackathon
+    </div>
+</div>
+
+<div class="section fade">
+    <h2>Contact</h2>
+    <div class="card">
+
+        <p>
+            📧 Email:
+            <a href="mailto:abrarmir323@gmail.com" class="contact-link">
+                abrarmir323@gmail.com
+            </a>
+        </p>
+
+        <p style="margin-top:10px;">
+            📞 Phone:
+            <a href="tel:+918899877481" class="contact-link">
+                +91 8899877481
+            </a>
+        </p>
+
+    </div>
+</div>
+
+<footer>
+© 2026 Abrar Musharaf Mir
+</footer>
+
+<script>
+function openProject(link){
+    window.open(link,'_blank');
+}
+
+const text="Focused on Cybersecurity • DSA • System-Level Thinking";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,40);
+    }
+}
+type();
+
+function showSkill(skill){
+    const data={
+        cpp:`Strong proficiency in C++ with deep understanding of STL, object-oriented programming, and memory management.
+Experienced in implementing optimized algorithms and solving complex computational problems efficiently.
+Comfortable with recursion, pointers, and writing high-performance code.`,
+
+        python:`Used for scripting, automation, and rapid prototyping of ideas.
+Familiar with backend logic building and handling real-world data workflows.`,
+
+        java:`Strong foundation in object-oriented programming and structured application design.
+Experience with class hierarchies, abstraction, and modular code development.`,
+
+        kali:`Hands-on exposure to penetration testing environments and security tools.
+Familiar with vulnerability scanning and reconnaissance workflows.`,
+
+        network:`Strong understanding of networking fundamentals including TCP/IP, routing, and protocols.
+Knowledge of system communication layers and vulnerabilities.`,
+
+        dsa:`Solved 300+ problems across arrays, trees, graphs, recursion, and dynamic programming.
+Strong problem-solving mindset with optimization focus.`
+    };
+
+    document.getElementById("skillDetail").innerText=data[skill];
+}
+
+const sections=document.querySelectorAll('.fade');
+
+window.addEventListener('scroll',()=>{
+    sections.forEach(sec=>{
+        const top=sec.getBoundingClientRect().top;
+        const bottom=sec.getBoundingClientRect().bottom;
+
+        if(top<window.innerHeight-100 && bottom>100){
+            sec.classList.add('show');
+        } else {
+            sec.classList.remove('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
